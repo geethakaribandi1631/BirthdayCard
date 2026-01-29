@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pooji | 6 Years of Magic ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="glow-circle"></div>
+    <div class="glow-circle-2"></div>
+
+    <div id="finalSurprise" class="surprise-overlay hidden-overlay">
+        <div class="surprise-content">
+            <h1 class="big-wish">Happy Birthday Pooji! 🎂</h1>
+            <p>To 6 years and a lifetime more... ✨</p>
+            <button class="glow-btn" onclick="closeSurprise()">Back to Memories</button>
+        </div>
+    </div>
+
+    <div id="legacyBadge" class="legacy-badge hidden-badge">
+        <div class="badge-icon">👑</div>
+        <div class="badge-text">
+            <span class="badge-title">POOJI LEGACY</span>
+            <span id="badgeYear" class="badge-subtitle">EST. 2019</span>
+        </div>
+    </div>
+
+    <section id="stage1" class="glass-card active">
+        <h1 class="hero-title">Hey Pooji.</h1>
+        <p class="hero-sub">6 years. Infinite memories.<br>One legendary person.</p>
+        <button class="glow-btn" onclick="goToStage(2)">Open Your Wishes →</button>
+    </section>
+
+    <section id="stage2" class="glass-card hidden">
+        <h2 class="section-title">Wishes for You 💫</h2>
+        <div class="wish-container">
+            <div class="wish-box"><span>🎂</span><p>Happiest birthday to the one who has stood by me through these 6 years.</p></div>
+            <div class="wish-box"><span>🤝</span><p>Thank you for every single memory and even every fight we've had.</p></div>
+            <div class="wish-box"><span>🚀</span><p>Wishing you all the success in the world—you deserve it all.</p></div>
+        </div>
+        <button class="glow-btn" onclick="goToStage(3)">The 6-Year Story →</button>
+    </section>
+
+    <section id="stage3" class="glass-card hidden">
+        <h2 class="year-display" id="yearTitle">Year 1: 2019</h2>
+        <div class="slider-outer">
+            <button class="nav-arrow left" onclick="moveSlide(-1)">❮</button>
+            <div class="slider-container" id="photoLayout"></div>
+            <button class="nav-arrow right" onclick="moveSlide(1)">❯</button>
+        </div>
+        <button class="timeline-btn" id="nextMemBtn" onclick="nextMemory()">Next Year →</button>
+    </section>
+
+    <section id="stage4" class="glass-card hidden">
+        <h2 class="section-title">Untold Feelings 🌙</h2>
+        <div class="feelings-scroll">
+    <p class="fade-in-text">Pooji, 6 years is a long time. Since 2021, you have been my best friend and the person I trusted the most. We have so many memories together that I will never forget.</p>
+    
+    <p class="fade-in-text">I want to be honest with you. Lately, I have been missing you a lot. I see you getting busy with your new life and your new friends, and sometimes I feel like I am being left behind. It hurts a little to see things change so much.</p>
+    
+    <p class="fade-in-text">I miss how we used to talk all the time. Now, it feels like I have to wait for a moment of your time. I am happy that you are meeting new people, but I still miss the old 'us' every single day.</p>
+    
+    <p class="fade-in-text">Even if you are busy and even if we don't talk like we used to, I am still here for you. New friends will come and go, but no one knows you like I do. You will always have a special place in my life that no one else can take.</p>
+    
+    <p class="fade-in-text">Happy Birthday, Pooji. I hope you have an amazing day. Just remember, I’m always in your corner, no matter how much things change. ❤️</p>
+</div>
+        <button class="glow-btn" style="background: var(--accent); color: white;" onclick="triggerSurprise()">The Final Surprise ✨</button>
+    </section>
+
+    <script>
+        let currentYear = 1;
+        let currentSlideIndex = 0;
+
+        const memoryData = {
+            1: { title: "2021: The Start", imgs: ["a1.jpeg","a2.jpeg"], badge: "CHAPTER 1" },
+            2: { title: "2022: Unstoppable", imgs: ["b1.jpeg","b2.jpeg"], badge: "THE BOND" },
+            3: { title: "2023: Chaos Era", imgs: ["c1.jpeg","c2.jpeg","c3.jpeg","c4.jpeg","c5.jpeg"], badge: "WILD TIMES" },
+            4: { title: "2024: Pure Vibes", imgs: ["d1.jpeg","d2.jpeg","d3.jpeg"], badge: "GROWTH" },
+            5: { title: "2025: Sidekicks", imgs: ["e1.jpeg", "e2.jpeg", "e3.jpeg", "e4.jpeg"], badge: "SOULMATES" },
+            6: { title: "2026: The Legacy", imgs: ["f1.jpeg", "f2.jpeg"], badge: "FOREVER" }
+        };
+
+        function goToStage(num) {
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.classList.remove('active');
+                card.classList.add('hidden');
+            });
+            const next = document.getElementById('stage' + num);
+            if (next) {
+                next.classList.remove('hidden');
+                setTimeout(() => {
+                    next.classList.add('active');
+                    if (num === 3) {
+                        document.getElementById('legacyBadge').classList.remove('hidden-badge');
+                        updateMemoryUI();
+                    } else {
+                        document.getElementById('legacyBadge').classList.add('hidden-badge');
+                    }
+                }, 50);
+            }
+        }
+
+        function updateMemoryUI() {
+            const data = memoryData[currentYear];
+            document.getElementById('yearTitle').innerText = data.title;
+            document.getElementById('badgeYear').innerText = data.badge;
+            const layout = document.getElementById('photoLayout');
+            currentSlideIndex = 0; 
+            layout.style.transform = `translateX(0%)`;
+            layout.innerHTML = data.imgs.map(src => `<div class="mem-frame"><img src="${src}" class="mem-img" onerror="this.src='https://via.placeholder.com/400?text=Us+✨'"></div>`).join('');
+            document.getElementById('nextMemBtn').innerText = currentYear === 6 ? "Read My Heart →" : "Next Year →";
+        }
+
+        function moveSlide(direction) {
+            const layout = document.getElementById('photoLayout');
+            const totalSlides = memoryData[currentYear].imgs.length;
+            currentSlideIndex = (currentSlideIndex + direction + totalSlides) % totalSlides;
+            layout.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+        }
+
+        function nextMemory() {
+            if (currentYear < 6) { currentYear++; updateMemoryUI(); } 
+            else { goToStage(4); }
+        }
+
+        function triggerSurprise() {
+            document.getElementById('finalSurprise').classList.remove('hidden-overlay');
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 3000 };
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                const particleCount = 50 * (timeLeft / duration);
+                confetti({ ...defaults, particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } });
+            }, 250);
+        }
+
+        function closeSurprise() {
+            document.getElementById('finalSurprise').classList.add('hidden-overlay');
+        }
+    </script>
+</body>
+</html>
